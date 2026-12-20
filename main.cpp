@@ -1,6 +1,6 @@
 // ============================================================================
 // SULI Project: PID Temperature Control -- CSTR + Nuclear Thermal Model
-// Author: Rija (C++17 recreation of her MATLAB project, PidTempController.m)
+// Author: Rija (C++17 recreation of his MATLAB project, PidTempController.m)
 // ----------------------------------------------------------------------------
 // WHAT THIS PROGRAM DOES
 //   Part 1  BASELINE (MATLAB-matched): nonlinear jacketed CSTR with Arrhenius
@@ -24,11 +24,11 @@
 //           400->450 kW at 500 s, maximum cooling capacity cut at 700 s,
 //           tuning configurations A-D. Educational model only -- not a
 //           validated nuclear reactor simulation.
-//           ASSUMPTION FLAGGED FOR RIJA'S APPROVAL: nominal cooling bias
+//           APPROVED MODELING ASSUMPTION: nominal cooling bias
 //           uBias = 0.5238 (cooling fraction that exactly removes 400 kW at
 //           100 C with 40 C coolant, UAmax=10000 W/K: UAeff needed =
 //           400000/60 = 6666.7 W/K, uBias=(6666.7-3000)/7000=0.5238), plus
-//           conditional-integration anti-windup. Not yet approved by Rija.
+//           conditional-integration anti-windup. Approved by Rija on 2026-12-20.
 //   Part 5  SELF-VALIDATION: built-in checks (baseline vs MATLAB reference
 //           values, CSV row counts, actuator limits, energy-balance sanity)
 //           so a reviewer can see the program verifies itself.
@@ -300,7 +300,7 @@ NuclearResult simulateNuclear(const NuclearConfig& cfg) {
     constexpr double Cth = 2.0e6, T0 = 90.0, target = 100.0, Tcool = 40.0;
     constexpr double UAmin = 3000.0, dt = 0.1;
     constexpr int N = 10001;  // t = 0, 0.1, ..., 1000 s
-    constexpr double uBias = 0.5238;  // ASSUMPTION: see header, awaiting approval
+    constexpr double uBias = 0.5238;  // approved assumption: see header
     NuclearResult r;
     r.cfg = cfg;
     r.samples.reserve(N);
@@ -465,7 +465,7 @@ int main() {
               << "PART 4: SIMPLIFIED NUCLEAR THERMAL MODEL (separate model)\n"
               << "============================================================\n"
               << "Note: nominal cooling bias uBias=0.5238 + conditional anti-windup\n"
-              << "is an assumption flagged for Rija's approval (see header).\n";
+              << "is an APPROVED MODELING ASSUMPTION (see header).\n";
     const std::vector<NuclearConfig> configs = {
         {'A', 0.08, 0.0,   0.0},   // P only
         {'B', 0.08, 0.001, 0.0},   // PI (starting gains)
