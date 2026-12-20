@@ -1,0 +1,16 @@
+# Compiled binary
+suli
+suli.exe
+*.exe
+
+# Generated simulation outputs
+*.csv
+
+# OS / editor files
+.DS_Store
+
+
+
+
+
+
