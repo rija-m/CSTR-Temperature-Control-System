@@ -1,0 +1,36 @@
+CSTR Temperature Control System — key run output (main.cpp, C++17)
+Verified in OnlineGDB on 2026-12-20. Exit code 0.
+
+PART 1: BASELINE — jacketed CSTR PID (MATLAB-matched)
+Baseline PID (Kp=10, Ki=10, Kd=0.5, tauD=0.05):
+  Max temperature after step : 355.813 K
+  Overshoot                  : 16.25 %
+  2% settling time           : 0.86 min
+  IAE / ISE                  : 1.783 K*min / 2.541 K^2*min
+  Max disturbance deviation  : 0.221 K
+  Final error                : ~0 K
+Wrote reactor_results.csv with 4001 data rows.
+
+PART 2: TUNING COMPARISON (extension)
+P-only leaves a steady-state offset; PI performs close to PID;
+conservative and aggressive PID tunings are compared in
+ experiment_summary.csv (17 experiments total).
+
+PART 3: ROBUSTNESS (extension)
+Sensor noise (sigma = 0.2 K, seed 42) drives coolant saturation.
+Thresholds: cooling runaway begins at UA <= 35000 cal/(min K)
+(UA = 45000 and 40000 remain stable); sensor-delay runaway
+begins at 0.1 min delay (0.02–0.08 min stay below 400 K,
+though 0.08 min already oscillates badly).
+Wrote experiment_summary.csv with 17 data rows.
+
+PART 4: SIMPLIFIED NUCLEAR THERMAL MODEL (separate model)
+Note: nominal cooling bias uBias=0.5238 + conditional anti-windup
+is an assumption flagged for approval (see main.cpp header).
+Tunings A–D settle above the 100 C target (about 103.3–105.5 C)
+after the heat step and cooling-capacity reduction.
+Wrote nuclear_thermal_results.csv with 10001 data rows.
+
+PART 5: SELF-VALIDATION CHECKS
+Validation: 13/13 checks passed.
+Energy-balance residual at final sample: 0.002 cal/min.
