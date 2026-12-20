@@ -72,7 +72,7 @@ Generated CSVs and the compiled binary are covered by `.gitignore`.
 ## Assumptions and limitations
 
 - The CSTR is a simulated, lumped-parameter model with the parameters documented in `main.cpp`; it is not fitted to experimental data.
-- The nuclear thermal model is a simplified educational model. Its controller uses a nominal cooling bias `uBias = 0.5238` (the cooling fraction that exactly removes 400 kW at 100 °C with 40 °C coolant) plus conditional-integration anti-windup. This assumption is flagged in the code and is still to be reviewed.
+- The nuclear thermal model is a simplified educational model. Its controller uses a nominal cooling bias `uBias = 0.5238` (the cooling fraction that exactly removes 400 kW at 100 °C with 40 °C coolant) plus conditional-integration anti-windup. This assumption is documented in the code header and was approved on 2026-12-20.
 - Sensor noise is Gaussian with a fixed seed (42) for reproducibility; real sensor behavior will differ.
 
 ## Future work
