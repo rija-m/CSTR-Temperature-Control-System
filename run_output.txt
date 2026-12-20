@@ -26,7 +26,7 @@ Wrote experiment_summary.csv with 17 data rows.
 
 PART 4: SIMPLIFIED NUCLEAR THERMAL MODEL (separate model)
 Note: nominal cooling bias uBias=0.5238 + conditional anti-windup
-is an assumption flagged for approval (see main.cpp header).
+is an approved modeling assumption (see main.cpp header).
 Tunings A–D settle above the 100 C target (about 103.3–105.5 C)
 after the heat step and cooling-capacity reduction.
 Wrote nuclear_thermal_results.csv with 10001 data rows.
