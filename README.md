@@ -50,7 +50,9 @@ g++ -std=c++17 -O2 main.cpp -o suli && ./suli
 
 Or paste `main.cpp` into [OnlineGDB](https://www.onlinegdb.com/online_c++_compiler), select C++17, and press Run. In OnlineGDB, delete the generated `.csv` tabs before re-running.
 
-Outputs written by the program:
+The original MATLAB scripts are in [`matlab/`](matlab/): run `PidTempController.m` in MATLAB (no toolboxes needed, R2016b or newer), or `PidTempControllerSimulink.m` to build and run the Simulink model (MATLAB + Simulink, R2017a or newer).
+
+Outputs written by the C++ program:
 
 - `reactor_results.csv` — baseline time series (4001 data rows)
 - `experiment_summary.csv` — one row per tuning/robustness experiment (17 rows)
@@ -61,9 +63,11 @@ Generated CSVs and the compiled binary are covered by `.gitignore`.
 ## Repository layout
 
 - `main.cpp` — the complete extended C++17 project (546 lines)
+- `matlab/PidTempController.m` — original MATLAB CSTR PID model (203 lines)
+- `matlab/PidTempControllerSimulink.m` — Simulink model builder script
+- `matlab/README.md` — notes on the MATLAB scripts
 - `run_output.txt` — verified key results from a run on 2026-12-20
 - `.gitignore` — compiled binary and generated CSV outputs
-- `matlab/` — original MATLAB and Simulink scripts (`PidTempController.m`, `PidTempControllerSimulink.m`) to be added
 
 ## Assumptions and limitations
 
@@ -73,6 +77,6 @@ Generated CSVs and the compiled binary are covered by `.gitignore`.
 
 ## Future work
 
-- Add the original MATLAB/Simulink scripts under `matlab/` and plots of the main responses.
+- Add plots of the main MATLAB and C++ responses.
 - Compare PID against cascade or model-predictive control.
 - Add parameter sensitivity analysis and a small plotting script for the CSV outputs.
